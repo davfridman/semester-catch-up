@@ -132,6 +132,27 @@ function optimistic(col, id, change) { edit(col, id, change); dataEvents.changed
 const signIn = (email, password) => sb.auth.signInWithPassword({ email, password });
 const resetPassword = email => sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
 const signOut = () => sb.auth.signOut();
+// ---------- Connecting Claude ----------
+// When Claude asks to read your semester (the semester connector, supabase/functions/semester-connector), Supabase
+// Auth's OAuth server sends you to the app with ?authorization_id=… . These ask Supabase what is asking, and give
+// your answer; Supabase then sends you back to Claude.
+const CONNECT_ID = new URLSearchParams(location.search).get('authorization_id');
+async function connectCall(method, path = '', body) {
+  const { data } = await sb.auth.getSession(), token = data.session?.access_token;
+  if (!token) throw new Error('Sign in first.');
+  const r = await fetch(`${CFG.supabaseUrl}/auth/v1/oauth/authorizations/${encodeURIComponent(CONNECT_ID)}${path}`, {
+    method, headers: { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(out.msg || out.error_description || out.message || `Supabase said ${r.status}.`);
+  return out;
+}
+/// What is asking: the app's name and what it may read. Only a redirect_url back means you already said yes.
+const connectRequest = () => connectCall('GET');
+/// Your answer; returns where to go back to.
+const connectAnswer = allow => connectCall('POST', '/consent', { action: allow ? 'approve' : 'deny' });
+
 /// Calls `onUser()` when someone else signs in, or you sign out (S.user is then null). Demo mode is signed in as
 /// "demo" from the start and loads its file right away.
 function watchAccount(onUser) {

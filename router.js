@@ -16,6 +16,7 @@ function renderSheet() {
 // ---------- Screens ----------
 function render() {
   if (!S.user) return authScreen();
+  if (CONNECT_ID) return connectScreen();   // Claude asked to connect: that screen instead of the app
   if (!S.loaded) { $('#app').innerHTML = '<div class="empty" style="text-align:center;padding-top:30vh">Loading your semester…</div>'; return; }
   const r = S.route[S.route.length - 1];
   let html;
@@ -57,6 +58,7 @@ document.addEventListener('click', e => { if (planSwallowsClick()) { e.stopPropa
 document.addEventListener('click', e => {
   const t = e.target.closest('button, [data-open], [data-card], [data-scrim], a'); if (!t) return;
   const d = t.dataset;
+  if (d.connect) return answerConnect(d.connect === 'allow');
   if (d.scrim !== undefined && e.target === t) return closeSheet();
   if (d.toggle) { e.stopPropagation(); return toggleDone(d.toggle); }
   if (d.seen) { e.stopPropagation(); seenCardById(d.seen); if (S.sheet?.kind === 'card') closeSheet(); return; }
