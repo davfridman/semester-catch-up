@@ -4,3 +4,6 @@ __pycache__/
 demo-local.json
 # Duplicates macOS makes on an iCloud-synced Desktop
 * 2.*
+
+# Supabase CLI cache (linked project)
+supabase/.temp/
