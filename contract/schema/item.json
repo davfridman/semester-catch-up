@@ -9,36 +9,36 @@
   "properties": {
     "id": {
       "type": "string",
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "x-note": "Set once, when the item is created; equals the row id. The syncs use m-<cmid>, p-<uuid>, i-<ics uid>, x-<course>-<exam>."
     },
     "c": {
       "type": "string",
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "description": "The course id."
     },
     "type": {
       "enum": ["Lecture", "Tutorial", "Online unit", "Exercise", "Quiz", "Lab", "Exam", "Project", "Reading"],
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "description": "Lecture, Tutorial and Online unit are sessions (watched or attended); the rest are tasks."
     },
     "n": {
       "type": "integer",
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "description": "Its number among the course's items of this type (Lecture 3)."
     },
     "title": {
       "type": "string",
-      "x-writers": ["app", "sync"]
+      "x-writers": ["app", "sync", "connector"]
     },
     "date": {
       "$ref": "#/$defs/day",
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "description": "When a session is held, or when a task is due."
     },
     "time": {
       "$ref": "#/$defs/time",
-      "x-writers": ["app", "sync"]
+      "x-writers": ["app", "sync", "connector"]
     },
     "endTime": {
       "$ref": "#/$defs/time",
@@ -60,7 +60,7 @@
     },
     "note": {
       "type": "string",
-      "x-writers": ["app", "web", "sync"],
+      "x-writers": ["app", "web", "sync", "connector"],
       "x-note": "The user's once \"note\" is in locked (the apps add it on every edit). Until then the syncs keep their own lines in it (exam times, rooms)."
     },
     "topic": {
@@ -69,13 +69,13 @@
     },
     "weight": {
       "type": ["number", "null"],
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "x-note": "The syncs write null on the items they create.",
       "description": "Share of the final grade, in percent; null when unknown."
     },
     "status": {
       "enum": ["todo", "progress", "done", "attended", "reviewed", "skip"],
-      "x-writers": ["app", "web", "sync"],
+      "x-writers": ["app", "web", "sync", "connector"],
       "x-note": "The user's. The Moodle sync only sets it when it creates an item, and moves todo to done when Moodle shows the task submitted. A question's effects change it when the user answers (in the app or the web app)."
     },
     "optional": {
@@ -85,14 +85,14 @@
     },
     "hidden": {
       "type": "boolean",
-      "x-writers": ["app", "web"],
+      "x-writers": ["app", "web", "connector"],
       "x-note": "Hidden instead of deleted, so the syncs don't add it back. The web app sets it through a question's effects."
     },
     "myImportance": {
       "type": ["integer", "null"],
       "minimum": -1,
       "maximum": 1,
-      "x-writers": ["app", "web", "claude"],
+      "x-writers": ["app", "web", "claude", "connector"],
       "x-note": "Claude (claude_edit.py importance) skips items where the user locked it.",
       "description": "The user's nudge: -1 less important, 0 or null as computed, +1 more."
     },
@@ -131,7 +131,7 @@
     },
     "source": {
       "type": "string",
-      "x-writers": ["app", "sync"],
+      "x-writers": ["app", "sync", "connector"],
       "description": "Where it came from: user, moodle, moodle-calendar, panopto, shnaton… Set once, when the item is created."
     },
     "estimate": {
@@ -141,7 +141,7 @@
     },
     "doneAt": {
       "$ref": "#/$defs/day",
-      "x-writers": ["user-only"],
+      "x-writers": ["app", "web", "connector"],
       "description": "The day it was marked done or attended; set and cleared with status."
     },
     "recordings": {

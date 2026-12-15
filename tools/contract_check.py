@@ -17,7 +17,7 @@ import collections, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTRACT = os.path.join(HERE, '..', 'contract')
 COLS = ('course', 'item', 'settings', 'question', 'update', 'insight', 'note')
-WRITERS = {'app', 'web', 'sync', 'claude', 'user-only'}
+WRITERS = {'app', 'web', 'sync', 'claude', 'connector', 'user-only'}
 TYPES = {'object': dict, 'array': list, 'string': str, 'boolean': bool, 'null': type(None)}
 
 

@@ -67,7 +67,7 @@
         },
         "hidden": {
           "type": "boolean",
-          "x-writers": ["app", "web", "claude"]
+          "x-writers": ["app", "web", "claude", "connector"]
         },
         "trackTutorials": {
           "type": "boolean",

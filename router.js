@@ -59,6 +59,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button, [data-open], [data-card], [data-scrim], a'); if (!t) return;
   const d = t.dataset;
   if (d.connect) return answerConnect(d.connect === 'allow');
+  if (d.connectLevel) return chooseConnectLevel(d.connectLevel);
   if (d.scrim !== undefined && e.target === t) return closeSheet();
   if (d.toggle) { e.stopPropagation(); return toggleDone(d.toggle); }
   if (d.seen) { e.stopPropagation(); seenCardById(d.seen); if (S.sheet?.kind === 'card') closeSheet(); return; }

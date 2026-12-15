@@ -137,6 +137,8 @@ const signOut = () => sb.auth.signOut();
 // Auth's OAuth server sends you to the app with ?authorization_id=… . These ask Supabase what is asking, and give
 // your answer; Supabase then sends you back to Claude.
 const CONNECT_ID = new URLSearchParams(location.search).get('authorization_id');
+/// The connector's address, which the student adds in Claude (Settings → Claude shows it).
+const CONNECTOR_URL = `${CFG.supabaseUrl}/functions/v1/semester-connector`;
 async function connectCall(method, path = '', body) {
   const { data } = await sb.auth.getSession(), token = data.session?.access_token;
   if (!token) throw new Error('Sign in first.');

@@ -1,17 +1,20 @@
 // The connector's tools: what Claude can ask about the student's semester. Pure functions over one snapshot of
 // their documents (semester.ts reads it); nothing here writes. The rules (status, ranking, catch-up) are the web
-// app's own rules.js, copied in as rules.gen.js by contract/gen_connector_rules.mjs, so the answers match the apps.
+// app's own rules.js, copied in as rules.gen.js by contract/gen_connector_modules.mjs, so the answers match the apps.
 import Rules from './rules.gen.js';
 
-type Doc = Record<string, any>;
+export type Doc = Record<string, any>;
 export interface Semester { courses: Doc[]; items: Doc[]; updates: Doc[]; prefs: Doc; now: Date }
 
 export interface Tool {
   name: string;
+  /// Changes data: listed and run only when the student allowed changes (prefs.claudeAccess "change").
+  changes?: boolean;
   title: string;
   description: string;
   inputSchema: { type: 'object'; properties: Record<string, unknown>; required?: string[] };
-  run(s: Semester, args: Record<string, unknown>): unknown;
+  /// The answer, or for a changing tool the Change to save (changes.ts).
+  run(s: Semester, args: Record<string, unknown>): any;
 }
 
 // ---------- What the apps show ----------
@@ -27,10 +30,10 @@ export function visibleItems(s: Semester) {
 }
 
 /// The course a name points at: its short name, number, id, or part of its name. Throws when none or several match.
-export function findCourse(s: Semester, name: unknown) {
+export function findCourse(s: Semester, name: unknown, { includeHidden = false } = {}) {
   const q = String(name ?? '').trim().toLowerCase();
   if (!q) throw new Error('Say which course: its short name, number or name.');
-  const all = visibleCourses(s);
+  const all = includeHidden ? s.courses : visibleCourses(s);
   const exact = all.filter(c => [c.short, c.code, c.id].some(v => String(v ?? '').toLowerCase() === q));
   if (exact.length === 1) return exact[0];
   const part = all.filter(c => String(c.name ?? '').toLowerCase().includes(q) || String(profile(c).nickname ?? '').toLowerCase().includes(q));
@@ -40,8 +43,8 @@ export function findCourse(s: Semester, name: unknown) {
 }
 
 // ---------- How things are described ----------
-const shortName = (s: Semester, id: string) => s.courses.find(c => c.id === id)?.short ?? id;
-const label = (it: Doc) => it.title || `${it.type}${it.n ? ' ' + it.n : ''}`;
+export const shortName = (s: Semester, id: string) => s.courses.find(c => c.id === id)?.short ?? id;
+export const label = (it: Doc) => it.title || `${it.type}${it.n ? ' ' + it.n : ''}`;
 const compact = (o: Doc) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
 
 /// One task, lecture or exam as Claude sees it: what it is, when, what the apps say about it, and its links.
@@ -83,7 +86,7 @@ const catchUpText = (items: Doc[], now: Date) => {
 // ---------- The tools ----------
 const courseArg = { type: 'string', description: 'A course: its short name (as the apps show it), its HUJI number, or part of its name.' };
 
-export const TOOLS: Tool[] = [
+export const READ_TOOLS: Tool[] = [
   {
     name: 'get_today',
     title: 'Today',
@@ -184,14 +187,3 @@ export const TOOLS: Tool[] = [
     },
   },
 ];
-
-/// Runs a tool: its result as text for Claude, or the reason it couldn't (a course that doesn't exist, say).
-export function callTool(s: Semester, name: string, args: Record<string, unknown> = {}) {
-  const tool = TOOLS.find(t => t.name === name);
-  if (!tool) return { isError: true, content: [{ type: 'text', text: `No tool "${name}".` }] };
-  try {
-    return { content: [{ type: 'text', text: JSON.stringify(tool.run(s, args ?? {})) }] };
-  } catch (e) {
-    return { isError: true, content: [{ type: 'text', text: e instanceof Error ? e.message : String(e) }] };
-  }
-}

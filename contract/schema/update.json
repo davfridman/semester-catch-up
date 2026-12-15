@@ -9,27 +9,27 @@
   "properties": {
     "id": {
       "type": "string",
-      "x-writers": ["sync", "claude"]
+      "x-writers": ["sync", "claude", "connector"]
     },
     "kind": {
       "enum": ["new", "changed", "date", "submitted", "recording", "warning", "claude", "announcement"],
-      "x-writers": ["sync", "claude"]
+      "x-writers": ["sync", "claude", "connector"]
     },
     "text": {
       "type": "string",
-      "x-writers": ["sync", "claude"]
+      "x-writers": ["sync", "claude", "connector"]
     },
     "item": {
       "type": "string",
-      "x-writers": ["sync", "claude"]
+      "x-writers": ["sync", "claude", "connector"]
     },
     "course": {
       "type": "string",
-      "x-writers": ["sync", "claude"]
+      "x-writers": ["sync", "claude", "connector"]
     },
     "at": {
       "$ref": "#/$defs/stamp",
-      "x-writers": ["sync", "claude"]
+      "x-writers": ["sync", "claude", "connector"]
     },
     "detail": {
       "type": "string",
@@ -42,7 +42,7 @@
     },
     "source": {
       "type": "string",
-      "x-writers": ["sync", "claude"],
+      "x-writers": ["sync", "claude", "connector"],
       "description": "sync, moodle, shnaton or claude."
     },
     "undo": {
@@ -50,7 +50,7 @@
       "items": {
         "$ref": "#/$defs/patch"
       },
-      "x-writers": ["claude"],
+      "x-writers": ["claude", "connector"],
       "description": "For Claude's changes: how to put things back."
     },
     "seen": {

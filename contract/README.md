@@ -25,6 +25,7 @@ The iPhone app is the reference for the rules: it's the one used every day. When
   - `web`: the web app;
   - `sync`: `moodle_sync.py` and `shnaton.py`;
   - `claude`: `claude_edit.py` and `questions.py`;
+  - `connector`: the semester connector's changing tools (`supabase/functions/semester-connector`), Claude acting on the student's request, only when they allowed changes (`prefs.claudeAccess` is `change`);
   - `user-only` (on its own): only the user, by hand, in either app or with a tool run by hand. No sync and no Claude run writes it.
 
   `x-note` gives the conditions where there are some. A field inside an object has its parent's writers unless it names its own. An empty list means nothing changes it any more: it was set when the item was imported.

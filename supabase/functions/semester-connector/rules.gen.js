@@ -1,4 +1,4 @@
-// Generated from rules.js by contract/gen_connector_rules.mjs. Do not edit: change rules.js and run that script.
+// Generated from rules.js by contract/gen_connector_modules.mjs. Do not edit: change rules.js and run that script.
 // Semester Catch-Up's rules: task status, importance, ranking, catch-up, semester weeks, date styles and the plan's
 // stored format. The same rules as the iPhone app (Core/Rules), checked against contract/fixtures/rules.json by
 // contract/check_web.mjs. Pure functions only: no page, no data loading, and the clock only as a default `now`.

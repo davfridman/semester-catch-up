@@ -1,6 +1,6 @@
 // Reading one student's semester for the connector. Every read goes to the database with the student's own sign-in
-// (the token Claude got when they approved it), so row level security returns their rows and nobody else's. Read-only:
-// this file only sends GET requests, and the connector holds no key that could write.
+// (the token Claude got when they approved it), so row level security returns their rows and nobody else's. This file
+// only reads; changes go through changes.ts.
 import type { Semester } from './tools.ts';
 
 export interface Env { url: string; anonKey: string }

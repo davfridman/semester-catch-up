@@ -204,6 +204,11 @@
           "enum": ["whole"],
           "x-writers": ["user-only"],
           "x-note": "Set by tools/sync_mode.py, run by hand; missing means merge."
+        },
+        "claudeAccess": {
+          "enum": ["off", "read", "change"],
+          "x-writers": ["app", "web"],
+          "description": "What the semester connector lets Claude do (Settings, Claude): read, read and change, or nothing. Missing means off. Checked on every request; Claude can never change it."
         }
       }
     },

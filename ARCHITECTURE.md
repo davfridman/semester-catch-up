@@ -10,7 +10,7 @@ The web app follows the iPhone app's layout (`semester-ios`, restructure steps 3
 | `data.js` | The data layer, the only file that touches storage: the state `S`, loading (Supabase or the demo file), saving through `sync.js`, signing in and out. Screens hear about changes through `dataEvents`. |
 | `models.js` | The shared models: the rules bound to `S` (courses, items, the plan as read, the feed cards, your notes). They decide; they never change data or draw. |
 | `ui.js` | Shared rendering: formats, icons, rings, the task card, the feed card, segmented controls, the theme, toasts. |
-| `features/*.js` | One file per feature: `overview`, `plan`, `courses`, `schedule`, `item`, `feed`, `chat`, `questions`, `notes`, `settings`, `account`, `connect` (the Allow screen when Claude asks to read your semester). Each has a model part (its actions, which change data through `data.js`) and a views part (its screens and sheets, which return HTML). |
+| `features/*.js` | One file per feature: `overview`, `plan`, `courses`, `schedule`, `item`, `feed`, `chat`, `questions`, `notes`, `settings`, `account`, `connect` (the Allow screen when Claude asks to use your semester; Claude only, with the read or change choice). Each has a model part (its actions, which change data through `data.js`) and a views part (its screens and sheets, which return HTML). |
 | `router.js` | Which screen and sheet show, every tap and field sent to its feature, the 2-minute reload, and the start. Loaded last. |
 
 The rules between them:

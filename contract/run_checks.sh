@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 for f in *.js features/*.js contract/*.mjs; do node --check "$f"; done
 node contract/check_web.mjs
 node contract/check_sync.mjs
-node contract/gen_connector_rules.mjs --check
+node contract/gen_connector_modules.mjs --check
 python3 tools/contract_rules.py
 python3 tools/contract_check.py --self-test
 python3 tools/contract_check.py contract/fixtures/docs.json
